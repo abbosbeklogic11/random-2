@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RANDOM — Smart Mavzu va Ishtirokchi Taqsimlash Platformasi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Orqa fon dekorativ elementlari -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <div class="container header-content">
+            <div class="brand">
+                <div class="logo-box">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 3 21 3 21 8"></polyline>
+                        <line x1="4" y1="20" x2="21" y2="3"></line>
+                        <polyline points="21 16 21 21 16 21"></polyline>
+                        <line x1="15" y1="15" x2="21" y2="21"></line>
+                        <line x1="4" y1="4" x2="9" y2="9"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="brand-title">RANDOM <span class="badge-pro">SMART</span></h1>
+                    <p class="brand-subtitle">Intellektual mavzu va ishtirokchilarni bosqichma-bosqich taqsimlash tizimi</p>
+                </div>
+            </div>
+            <button id="helpBtn" class="btn btn-ghost" aria-label="Qo'llanma">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>Yo‘riqnoma</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ASOSIY ISH MAYDONI -->
+    <main class="container main-workspace">
+        <!-- Ogohlantirish / Validatsiya paneli -->
+        <div id="validationBanner" class="validation-banner hidden" role="alert"></div>
+
+        <!-- IKKI USTUNLI PANEL -->
+        <div class="workspace-grid">
+            <!-- CHAP TOMON: MAVZULAR -->
+            <section class="panel glass-card" aria-labelledby="topics-heading">
+                <div class="panel-header">
+                    <div class="panel-title-group">
+                        <span class="panel-icon topic-icon">📚</span>
+                        <h2 id="topics-heading">Mavzular ro‘yxati</h2>
+                    </div>
+                    <div class="counter-pill">
+                        <span id="topicCount">0</span> / 50
+                    </div>
+                </div>
+
+                <!-- Tezkor qo'shish paneli -->
+                <div class="quick-add-bar">
+                    <input type="text" id="quickTopicInput" class="input-field" placeholder="Yangi mavzu nomini yozing..." maxlength="200">
+                    <button id="addTopicBtn" class="btn btn-secondary" title="Ro'yxatga qo'shish">+ Qo‘shish</button>
+                </div>
+
+                <!-- Asosiy Textarea -->
+                <div class="textarea-wrapper">
+                    <textarea id="topicsTextarea" class="data-textarea" placeholder="Har bir yangi qatorda alohida mavzu kiriting...&#10;Masalan:&#10;Sun'iy intellekt asoslari&#10;Kiberxavfsizlik tizimlari&#10;Ma'lumotlar bazasi arxitekturasi" spellcheck="false"></textarea>
+                </div>
+
+                <!-- Panel boshqaruv tugmalari -->
+                <div class="panel-footer">
+                    <div class="panel-stats">
+                        <span id="topicDupWarning" class="dup-warning hidden">Takroriy mavzular bor</span>
+                    </div>
+                    <div class="panel-actions">
+                        <button id="manageTopicsBtn" class="btn btn-outline btn-sm" title="Alohida tahrirlash va o'chirish">
+                            ✏️ Tahrirlash / O‘chirish
+                        </button>
+                        <button id="clearTopicsBtn" class="btn btn-danger-ghost btn-sm" title="Ro'yxatni tozalash">
+                            🗑️ Tozalash
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- O'NG TOMON: ISHTIROKCHILAR -->
+            <section class="panel glass-card" aria-labelledby="participants-heading">
+                <div class="panel-header">
+                    <div class="panel-title-group">
+                        <span class="panel-icon user-icon">👥</span>
+                        <h2 id="participants-heading">Ishtirokchilar ro‘yxati</h2>
+                    </div>
+                    <div class="counter-pill">
+                        <span id="participantCount">0</span> / 50
+                    </div>
+                </div>
+
+                <!-- Tezkor qo'shish paneli -->
+                <div class="quick-add-bar">
+                    <input type="text" id="quickParticipantInput" class="input-field" placeholder="Ishtirokchi F.I.Sh. ni yozing..." maxlength="150">
+                    <button id="addParticipantBtn" class="btn btn-secondary" title="Ro'yxatga qo'shish">+ Qo‘shish</button>
+                </div>
+
+                <!-- Asosiy Textarea -->
+                <div class="textarea-wrapper">
+                    <textarea id="participantsTextarea" class="data-textarea" placeholder="Har bir yangi qatorda alohida ism-familiya kiriting...&#10;Masalan:&#10;Karimov Sardor Rustam o'g'li&#10;Aliyeva Madina Olim qizi" spellcheck="false"></textarea>
+                </div>
+
+                <!-- Panel boshqaruv tugmalari -->
+                <div class="panel-footer">
+                    <div class="panel-stats">
+                        <span id="participantDupWarning" class="dup-warning hidden">Takroriy ismlar bor</span>
+                    </div>
+                    <div class="panel-actions">
+                        <button id="manageParticipantsBtn" class="btn btn-outline btn-sm" title="Alohida tahrirlash va o'chirish">
+                            ✏️ Tahrirlash / O‘chirish
+                        </button>
+                        <button id="clearParticipantsBtn" class="btn btn-danger-ghost btn-sm" title="Ro'yxatni tozalash">
+                            🗑️ Tozalash
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ASOSIY HARAKAT TUGMASI -->
+        <div class="action-center">
+            <button id="runRandomBtn" class="btn btn-primary btn-lg">
+                <span class="btn-icon">⚡</span>
+                <span>NAVBATDAGI 1 TA ISHTIROKCHINI RANDOM QILISH</span>
+            </button>
+        </div>
+
+        <!-- NATIJALAR BO'LIMI -->
+        <section id="resultsSection" class="results-section hidden" aria-live="polite">
+            <div class="results-header glass-card">
+                <div class="results-title-area">
+                    <h2>📊 Taqsimot Natijalari</h2>
+                    <p id="resultsTimestamp" class="timestamp-text"></p>
+                </div>
+
+                <!-- Statistika kartochkalari -->
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <span class="stat-label">Qolgan ishtirokchi</span>
+                        <span id="statRemainingParticipants" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Qolgan mavzu</span>
+                        <span id="statRemainingTopics" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Chiqarilgan juftliklar</span>
+                        <span id="statDrawnCount" class="stat-value highlight-cyan">0</span>
+                    </div>
+                </div>
+
+                <!-- Natija boshqaruv tugmalari -->
+                <div class="results-toolbar">
+                    <div class="toolbar-group">
+                        <button id="reRandomBtn" class="btn btn-primary btn-sm">⚡ Keyingisini random qilish</button>
+                        <button id="altResultsBtn" class="btn btn-secondary btn-sm">🎲 Ketma-ketlikni qayta aralashtirish</button>
+                    </div>
+
+                    <div class="toolbar-group view-switcher">
+                        <button id="cardViewBtn" class="btn btn-view active" title="Kartochkalar ko'rinishi">🗂️ Kartochkalar</button>
+                        <button id="tableViewBtn" class="btn btn-view" title="Jadval ko'rinishi">📋 Jadval</button>
+                    </div>
+
+                    <div class="toolbar-group">
+                        <button id="copyResultsBtn" class="btn btn-outline btn-sm">📋 Nusxalash</button>
+                        <button id="downloadTxtBtn" class="btn btn-outline btn-sm">⬇️ TXT yuklash</button>
+                        <button id="printResultsBtn" class="btn btn-outline btn-sm">🖨️ Chop etish</button>
+                        <button id="clearResultsBtn" class="btn btn-danger-ghost btn-sm">✖️ Natijani tozalash</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartochkalar konteyneri -->
+            <div id="resultsCardsContainer" class="results-grid"></div>
+
+            <!-- Jadval konteyneri -->
+            <div id="resultsTableContainer" class="results-table-wrapper glass-card hidden">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Navbat №</th>
+                            <th>Ishtirokchi F.I.Sh.</th>
+                            <th>Mavzu №</th>
+                            <th>Biriktirilgan mavzu</th>
+                            <th>Taqsimot turi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div class="container footer-content">
+            <span><strong>RANDOM</strong> — Smart Assignment Platform</span>
+            <span class="version-tag">Versiya 2.5.0</span>
+        </div>
+    </footer>
+
+    <!-- LOADING / SHUFFLE OVERLAY -->
+    <div id="shuffleOverlay" class="overlay hidden" aria-hidden="true">
+        <div class="loader-card glass-card">
+            <div class="spinner-ring"></div>
+            <h3>Navbatdagi juftlik tanlanmoqda...</h3>
+            <p id="shuffleTicker" class="shuffle-ticker">Algoritm ishga tushirildi</p>
+        </div>
+    </div>
+
+    <!-- TAHRIRLASH MODALI -->
+    <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-box glass-card">
+            <div class="modal-header">
+                <h3 id="editModalTitle">Ro‘yxatni tahrirlash</h3>
+                <button id="closeEditModalBtn" class="btn-close" aria-label="Yopish">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-hint">Elementlarni alohida tahrirlashingiz yoki ro‘yxatdan o‘chirishingiz mumkin:</p>
+                <ul id="editableItemsList" class="editable-list"></ul>
+            </div>
+            <div class="modal-footer">
+                <button id="saveEditModalBtn" class="btn btn-primary">Saqlash va yopish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- YORDAM MODALI -->
+    <div id="helpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-box glass-card">
+            <div class="modal-header">
+                <h3>Platformadan foydalanish yo‘riqnomasi</h3>
+                <button id="closeHelpModalBtn" class="btn-close" aria-label="Yopish">&times;</button>
+            </div>
+            <div class="modal-body help-content">
+                <div class="help-step">
+                    <strong>1. Ma'lumotlarni kiritish:</strong>
+                    <p>Chap tarafga mavzularni, o‘ng tarafga ishtirokchilarni har birini yangi qatordan kiriting (maksimal 50 tadan).</p>
+                </div>
+                <div class="help-step">
+                    <strong>2. Har bosishda 1 ta natija:</strong>
+                    <p>Tugma har bosilganda tasodifiy ketma-ketlikdan 1 ta ishtirokchi va unga 1 ta mavzu chiqariladi.</p>
+                </div>
+                <div class="help-step">
+                    <strong>3. Avtomatik o‘chirish:</strong>
+                    <p>Chiqarilgan ishtirokchi va uning mavzusi ro‘yxatdan o‘chiriladi, shuning uchun keyingi bosishda ular qayta chiqmaydi.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="okHelpModalBtn" class="btn btn-primary">Tushunarli</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
